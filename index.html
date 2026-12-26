@@ -1,0 +1,1251 @@
+```html
+<!DOCTYPE html>
+<html lang="mn" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>БАЯРЛАЛАА — Crocus Event Hall | Шинэ жилийн баярын цэнгүүн 2026</title>
+
+  <!-- Google Fonts with Cyrillic & calligraphic script support -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Great+Vibes&family=Marck+Script&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#080C17',
+            crimson: {
+              DEFAULT: '#E11D48',
+              dark: '#881337',
+            },
+            gold: {
+              DEFAULT: '#D4AF37',
+              light: '#F3E5AB',
+            },
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            script: ['"Marck Script"', '"Great Vibes"', '"Cormorant Garamond"', 'cursive'],
+            sans: ['Montserrat', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    :root {
+      --bg-obsidian: #080C17;
+      --crimson: #E11D48;
+      --gold: #D4AF37;
+      --gold-light: #F3E5AB;
+      --glass-bg: rgba(255, 255, 255, 0.04);
+      --glass-border: rgba(212, 175, 55, 0.26);
+    }
+
+    html, body {
+      background-color: var(--bg-obsidian);
+      color: #F8FAFC;
+      font-family: 'Montserrat', system-ui, -apple-system, sans-serif;
+      overflow-x: clip;
+      max-width: 100%;
+    }
+
+    /* Subtle repeating snowflake filigree lattice overlay with gentle drift/parallax */
+    #snowflake-pattern {
+      position: fixed;
+      inset: -8%;
+      width: 116%;
+      height: 116%;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.58;
+      background-image:
+        radial-gradient(ellipse 68% 48% at 50% 10%, rgba(212, 175, 55, 0.09), transparent 68%),
+        radial-gradient(ellipse 52% 42% at 88% 82%, rgba(136, 19, 55, 0.08), transparent 70%),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cg fill='none' stroke='%23F3E5AB' stroke-opacity='0.06' stroke-width='0.9'%3E%3Cpath d='M90 22v136M22 90h136M42 42l96 96M138 42L42 138'/%3E%3Cpath d='M90 48l10 10-10 10-10-10zm0 64l10 10-10 10-10-10zm-42-22l10-10 10 10-10 10zm64 0l10-10 10 10-10 10z'/%3E%3C/g%3E%3C/svg%3E");
+      background-size: 100% 100%, 100% 100%, 180px 180px;
+      transform: translate3d(0, var(--snow-parallax, 0px), 0);
+      animation: filigreeDrift 26s ease-in-out infinite alternate;
+      transition: transform 0.25s ease-out;
+      will-change: transform;
+    }
+    @keyframes filigreeDrift {
+      0% { background-position: 0 0, 0 0, 0 0; }
+      100% { background-position: 0 0, 0 0, 36px 24px; }
+    }
+
+    /* Full-viewport festive particle canvas */
+    #festive-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* Top holiday string-light garland */
+    .string-lights {
+      position: fixed;
+      top: 0;
+      inset-inline: 0;
+      height: 20px;
+      pointer-events: none;
+      z-index: 30;
+      background-image:
+        radial-gradient(circle at 14px 6px, #F3E5AB 2.8px, rgba(243, 229, 171, 0.2) 6px, transparent 8px),
+        radial-gradient(circle at 42px 13px, #E11D48 3px, rgba(225, 29, 72, 0.22) 6.5px, transparent 9px),
+        radial-gradient(circle at 70px 6px, #FFFFFF 2.2px, transparent 6px);
+      background-size: 84px 20px;
+      animation: lightTwinkle 3s ease-in-out infinite alternate;
+    }
+    @keyframes lightTwinkle {
+      0% { opacity: 0.4; }
+      100% { opacity: 0.9; }
+    }
+
+    /* Midnight glassmorphism cards */
+    .glass-card {
+      background: var(--glass-bg);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--glass-border);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.48);
+      transition: border-color 0.3s ease, transform 0.3s ease;
+    }
+    .glass-card:hover {
+      border-color: rgba(212, 175, 55, 0.55);
+    }
+
+    .logo-ring {
+      box-shadow:
+        0 0 0 1px rgba(212, 175, 55, 0.85),
+        0 0 36px rgba(212, 175, 55, 0.28),
+        0 0 28px rgba(225, 29, 72, 0.28),
+        inset 0 0 18px rgba(136, 19, 55, 0.28);
+    }
+
+    .text-gold-gradient {
+      background: linear-gradient(135deg, #FFFFFF 0%, #F3E5AB 48%, #D4AF37 92%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, #D4AF37 0%, #F3E5AB 52%, #B58A1E 100%);
+      color: #080C17;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .btn-gold:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px rgba(212, 175, 55, 0.34);
+    }
+
+    .btn-crimson {
+      background: linear-gradient(135deg, rgba(225, 29, 72, 0.22), rgba(136, 19, 55, 0.34));
+      border: 1px solid rgba(225, 29, 72, 0.62);
+      color: #F3E5AB;
+      transition: all 0.25s ease;
+    }
+    .btn-crimson:hover {
+      background: linear-gradient(135deg, rgba(225, 29, 72, 0.38), rgba(136, 19, 55, 0.52));
+      border-color: #E11D48;
+      transform: translateY(-2px);
+    }
+
+    .sticky-header {
+      background: rgba(8, 12, 23, 0.92);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(212, 175, 55, 0.22);
+      transform: translateY(-100%);
+      opacity: 0;
+      transition: transform 0.35s ease, opacity 0.35s ease;
+    }
+    .sticky-header.visible {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .hero-title {
+      font-size: clamp(2.25rem, 8vw, 5.2rem);
+      letter-spacing: -0.01em;
+      line-height: 1.05;
+      max-width: 100%;
+      overflow-wrap: normal;
+      word-break: keep-all;
+    }
+
+    .diamond-divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      width: min(340px, 76vw);
+      margin-inline: auto;
+    }
+    .diamond-divider::before,
+    .diamond-divider::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.55));
+    }
+    .diamond-divider::after {
+      background: linear-gradient(270deg, transparent, rgba(212, 175, 55, 0.55));
+    }
+    .diamond-mark {
+      width: 9px;
+      height: 9px;
+      transform: rotate(45deg);
+      background: linear-gradient(135deg, #F3E5AB, #D4AF37);
+      box-shadow: 0 0 12px rgba(212, 175, 55, 0.5);
+    }
+
+    .timeline-card.is-active {
+      border-color: rgba(243, 229, 171, 0.85);
+      box-shadow: 0 0 0 1px rgba(225, 29, 72, 0.5), 0 18px 42px rgba(225, 29, 72, 0.2);
+      transform: translateY(-2px);
+    }
+
+    .eq-bars {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 2px;
+      height: 14px;
+    }
+    .eq-bar {
+      width: 2.5px;
+      background-color: #F3E5AB;
+      border-radius: 9999px;
+      animation: eqBounce 0.9s ease-in-out infinite;
+    }
+    .eq-bar:nth-child(1) { height: 6px; animation-delay: 0s; }
+    .eq-bar:nth-child(2) { height: 13px; animation-delay: 0.2s; }
+    .eq-bar:nth-child(3) { height: 9px; animation-delay: 0.4s; }
+    @keyframes eqBounce {
+      0%, 100% { transform: scaleY(0.35); }
+      50% { transform: scaleY(1); }
+    }
+  </style>
+</head>
+<body class="bg-obsidian text-slate-100 antialiased selection:bg-crimson/40 selection:text-gold-light">
+
+  <!-- Subtle Low-Opacity Repeating Snowflake Filigree Overlay -->
+  <div id="snowflake-pattern" aria-hidden="true"></div>
+
+  <!-- Background Particle Canvas -->
+  <canvas id="festive-canvas" aria-hidden="true"></canvas>
+
+  <!-- Top Holiday Garland -->
+  <div class="string-lights" aria-hidden="true"></div>
+
+  <!-- Sticky Top Header Bar -->
+  <header id="sticky-header" class="sticky-header fixed top-0 inset-x-0 z-40 px-4 sm:px-8 py-3">
+    <div class="max-w-6xl mx-auto flex items-center justify-between gap-4 pr-24 sm:pr-44">
+      <a href="#hero" class="flex items-center gap-3 min-w-0">
+        <span data-crocus-emblem="header" class="w-10 h-10 rounded-full bg-[#0A0A0C] logo-ring flex items-center justify-center overflow-hidden shrink-0"></span>
+        <span class="font-serif text-lg sm:text-xl font-semibold text-gold-light tracking-wide truncate">БАЯРЛАЛАА</span>
+      </a>
+      <nav class="hidden sm:flex items-center gap-6 text-xs uppercase tracking-[0.18em] text-slate-300">
+        <a href="#details" class="hover:text-gold-light transition-colors">Мэдээлэл</a>
+        <a href="#program" class="hover:text-gold-light transition-colors">Хөтөлбөр</a>
+        <a href="#sparks" class="hover:text-gold-light transition-colors">Талархал</a>
+        <a href="#venue" class="hover:text-gold-light transition-colors">Байршил</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Fixed Top-Right Controls Only (No top-left brand pill) -->
+  <div class="fixed top-3.5 inset-x-3.5 sm:top-5 sm:inset-x-6 z-50 flex items-center justify-end gap-2 pointer-events-none">
+    <div class="pointer-events-auto flex items-center gap-2">
+      <button
+        id="mode-toggle"
+        type="button"
+        aria-label="Тоосонцрын горим солих"
+        class="glass-card rounded-full p-2.5 sm:px-3.5 sm:py-2 flex items-center gap-1.5 text-gold-light hover:border-gold/70 cursor-pointer"
+      >
+        <span id="mode-icon" aria-hidden="true" class="text-xs sm:text-sm leading-none">❄✦</span>
+        <span id="mode-label" class="hidden md:inline text-[11px] font-medium tracking-wider uppercase">Цас + Алтан тоос</span>
+      </button>
+
+      <button
+        id="audio-toggle"
+        type="button"
+        aria-label="Баярын хөгжим тоглуулах эсвэл зогсоох"
+        class="glass-card rounded-full p-2.5 sm:px-4 sm:py-2 flex items-center gap-2 text-gold-light hover:border-crimson cursor-pointer"
+      >
+        <span id="audio-icon" class="w-5 h-5 flex items-center justify-center text-crimson"></span>
+        <span id="audio-label" class="hidden sm:inline text-[11px] font-medium tracking-wider uppercase">Баярын ая</span>
+      </button>
+    </div>
+  </div>
+
+  <div class="relative z-10">
+
+    <!-- ==================== 1. HERO & 3-CARD DETAILS ==================== -->
+    <section id="hero" class="relative min-h-screen flex flex-col items-center justify-center px-5 pt-24 pb-16 text-center">
+      <div class="pointer-events-none absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[82vw] max-w-2xl h-[70vw] max-h-[460px] rounded-full bg-crimson/12 blur-[135px]"></div>
+
+      <div class="relative max-w-5xl mx-auto w-full flex flex-col items-center">
+        <div class="mb-7">
+          <div data-crocus-emblem="hero" class="w-36 h-36 sm:w-44 sm:h-44 rounded-full bg-[#0A0A0C] logo-ring flex items-center justify-center overflow-hidden mx-auto"></div>
+        </div>
+
+        <!-- Diamond-and-line lockup (no "ХЭЗЭЭ" label beneath emblem) -->
+        <div class="mb-6 w-full flex flex-col items-center gap-2.5">
+          <div class="diamond-divider" aria-hidden="true">
+            <span class="diamond-mark"></span>
+          </div>
+          <div class="flex items-baseline justify-center gap-3 sm:gap-5 pt-1">
+            <span id="hero-weekday-lockup" class="font-serif text-xl sm:text-3xl text-slate-300">Лхагва</span>
+            <span id="hero-day-lockup" class="font-serif text-5xl sm:text-7xl font-bold text-gold-light tabular-nums leading-none">30</span>
+            <span id="hero-lockup-time" class="font-serif text-xl sm:text-3xl text-slate-300 tabular-nums">15:00</span>
+          </div>
+          <p id="hero-month-lockup" class="text-xs sm:text-sm uppercase tracking-[0.28em] text-gold-light/90">
+            ❄ 12-Р САР · 2026 ❄
+          </p>
+        </div>
+
+        <p id="hero-host" class="text-xs sm:text-sm uppercase tracking-[0.22em] text-gold-light/90 mb-2">
+          Crocus Event Hall хамт олноос урьж байна
+        </p>
+
+        <h1 id="hero-title" class="hero-title font-serif font-bold text-gold-gradient mb-2 px-2">
+          БАЯРЛАЛАА 2026
+        </h1>
+
+        <p id="hero-subtitle" class="font-serif italic text-xl sm:text-3xl text-slate-200 mb-7">
+          Шинэ жилийн баярын цэнгүүн
+        </p>
+
+        <div class="diamond-divider mb-8" aria-hidden="true">
+          <span class="diamond-mark"></span>
+        </div>
+
+        <!-- 3-Column Event Details Grid -->
+        <div id="details" class="grid grid-cols-1 sm:grid-cols-3 gap-5 w-full mb-9">
+          <div class="glass-card rounded-2xl p-6 text-center">
+            <p class="text-[11px] uppercase tracking-widest text-slate-400 mb-1">ОГНОО</p>
+            <p id="info-date" class="font-serif text-2xl sm:text-3xl font-semibold text-gold-light tabular-nums">2026.12.30</p>
+            <p id="info-weekday-sub" class="text-xs text-slate-400 mt-1">Лхагва гараг</p>
+          </div>
+          <div class="glass-card rounded-2xl p-6 text-center">
+            <p class="text-[11px] uppercase tracking-widest text-slate-400 mb-1">ЦАГ</p>
+            <p id="info-time" class="font-serif text-2xl sm:text-3xl font-semibold text-gold-light tabular-nums">15:00–20:30</p>
+            <p class="text-xs text-slate-400 mt-1">Угталт ба нээлт</p>
+          </div>
+          <div class="glass-card rounded-2xl p-6 text-center">
+            <p class="text-[11px] uppercase tracking-widest text-slate-400 mb-1">БАЙРШИЛ</p>
+            <p id="info-venue" class="font-serif text-2xl sm:text-3xl font-semibold text-gold-light">Crocus Event Hall</p>
+            <p class="text-xs text-slate-400 mt-1">Улаанбаатар</p>
+          </div>
+        </div>
+
+        <!-- Live 4-Unit Countdown Timer (No gift-box cards) -->
+        <div id="countdown" aria-label="Баяр эхлэх хүртэлх хугацаа" class="grid grid-cols-2 sm:grid-cols-4 gap-3.5 sm:gap-5 w-full max-w-3xl mb-9">
+          <div class="glass-card rounded-2xl py-4 px-3 text-center">
+            <span id="cd-days" class="block font-serif text-3xl sm:text-5xl font-bold text-gold-light tabular-nums">00</span>
+            <span class="text-[11px] uppercase tracking-[0.2em] text-slate-400 mt-1 block">Өдөр</span>
+          </div>
+          <div class="glass-card rounded-2xl py-4 px-3 text-center">
+            <span id="cd-hours" class="block font-serif text-3xl sm:text-5xl font-bold text-gold-light tabular-nums">00</span>
+            <span class="text-[11px] uppercase tracking-[0.2em] text-slate-400 mt-1 block">Цаг</span>
+          </div>
+          <div class="glass-card rounded-2xl py-4 px-3 text-center">
+            <span id="cd-minutes" class="block font-serif text-3xl sm:text-5xl font-bold text-gold-light tabular-nums">00</span>
+            <span class="text-[11px] uppercase tracking-[0.2em] text-slate-400 mt-1 block">Минут</span>
+          </div>
+          <div class="glass-card rounded-2xl py-4 px-3 text-center">
+            <span id="cd-seconds" class="block font-serif text-3xl sm:text-5xl font-bold text-gold-light tabular-nums">00</span>
+            <span class="text-[11px] uppercase tracking-[0.2em] text-slate-400 mt-1 block">Секунд</span>
+          </div>
+        </div>
+
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-3.5 w-full sm:w-auto">
+          <a href="#program" class="btn-gold inline-flex items-center justify-center gap-2 rounded-full px-8 py-4 text-sm font-semibold w-full sm:w-auto">
+            <span>Хөтөлбөртэй танилцах</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 14l-7 7m0 0l-7-7m7 7V3" />
+            </svg>
+          </a>
+          <button type="button" data-open-story class="btn-crimson inline-flex items-center justify-center gap-2 rounded-full px-7 py-4 text-sm font-medium cursor-pointer w-full sm:w-auto">
+            <span>Story хуваалцах</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 2. PROGRAM TIMELINE (15:00 - 20:30) ==================== -->
+    <section id="program" class="py-16 sm:py-24 px-5">
+      <div class="max-w-5xl mx-auto">
+        <div class="text-center mb-14 reveal">
+          <span class="inline-block text-crimson text-[11px] uppercase tracking-[0.28em] font-semibold mb-3">Үдшийн хөтөлбөр</span>
+          <h2 class="font-serif text-4xl sm:text-5xl font-bold text-gold-gradient">Баярын дараалал</h2>
+          <p class="text-xs text-slate-400 mt-2">15:00 – 20:30 · Хэсэг дээр дарж идэвхтэй үе шатыг сонгоно уу</p>
+        </div>
+
+        <div id="timeline-list" class="relative space-y-6 before:absolute before:left-5 sm:before:left-1/2 before:top-2 before:bottom-2 before:w-[2px] before:bg-gradient-to-b before:from-crimson/70 before:via-gold/80 before:to-crimson/70 sm:before:-translate-x-1/2 reveal"></div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. GRATITUDE SPARK COUNTER ==================== -->
+    <section id="sparks" class="py-16 sm:py-24 px-5">
+      <div class="max-w-4xl mx-auto reveal">
+        <div class="glass-card rounded-3xl p-8 sm:p-12 text-center">
+          <span class="inline-block text-crimson text-[11px] uppercase tracking-[0.28em] font-semibold mb-3">Талархлын оч</span>
+          <h2 class="font-serif text-3xl sm:text-5xl font-bold text-gold-light mb-4">
+            Хамтдаа бүтээсэн гэрэлт мөч
+          </h2>
+          <p class="text-slate-300 text-sm sm:text-base max-w-2xl mx-auto mb-8 font-light">
+            2026 оны амжилт, нөхөрлөлд зориулан талархлын оч илгээж, баярын урилгаа Story болгон хуваалцаарай.
+          </p>
+
+          <div class="flex flex-col sm:flex-row items-center justify-center gap-4 mb-6">
+            <button id="spark-btn" type="button" class="btn-crimson inline-flex items-center justify-center gap-2 rounded-full px-7 py-3.5 text-sm font-medium cursor-pointer w-full sm:w-auto">
+              <span>✦</span>
+              <span>Талархлын оч илгээх</span>
+            </button>
+            <div class="glass-card rounded-full px-5 py-3 text-xs sm:text-sm text-slate-200 tabular-nums">
+              Илгээсэн оч: <strong id="spark-total" class="text-gold-light font-semibold">0</strong>
+            </div>
+            <button type="button" data-open-story class="btn-gold inline-flex items-center justify-center gap-2 rounded-full px-7 py-3.5 text-sm font-semibold cursor-pointer w-full sm:w-auto">
+              <span>Story карт нээх</span>
+            </button>
+          </div>
+
+          <div id="wish-banner" class="hidden max-w-xl mx-auto rounded-2xl bg-black/45 border border-gold/30 px-6 py-4">
+            <p id="wish-text" class="font-serif italic text-xl sm:text-2xl text-gold-light"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 4. VENUE CARD & MAP ==================== -->
+    <section id="venue" class="py-16 sm:py-24 px-5">
+      <div class="max-w-5xl mx-auto reveal">
+        <div class="text-center mb-12">
+          <span class="inline-block text-crimson text-[11px] uppercase tracking-[0.28em] font-semibold mb-3">Хүрэлцэн ирэх заавар</span>
+          <h2 class="font-serif text-4xl sm:text-5xl font-bold text-gold-gradient">Байршил ба Холбоо барих</h2>
+        </div>
+
+        <div class="glass-card rounded-3xl overflow-hidden grid grid-cols-1 lg:grid-cols-12">
+          <div class="lg:col-span-5 p-8 sm:p-10 flex flex-col justify-between gap-8">
+            <div class="space-y-5">
+              <div class="flex items-center gap-3">
+                <span data-crocus-emblem="venue" class="w-12 h-12 rounded-full bg-[#0A0A0C] logo-ring flex items-center justify-center overflow-hidden shrink-0"></span>
+                <div>
+                  <h3 class="font-serif text-3xl font-semibold text-gold-light leading-tight">Crocus Event Hall</h3>
+                  <p id="venue-coords" class="text-[11px] text-slate-400 tabular-nums">47.8864° N, 106.9057° E</p>
+                </div>
+              </div>
+              <p id="venue-address" class="text-slate-300 text-sm leading-relaxed">
+                Хан-Уул дүүрэг, Чингисийн өргөн чөлөө, Crocus Event Hall, Улаанбаатар
+              </p>
+              <div class="flex flex-wrap items-center gap-3 text-sm text-slate-200 pt-1">
+                <span class="text-slate-400">Утас:</span>
+                <a id="venue-phone-link" href="tel:88191083" class="text-gold-light font-semibold hover:underline tabular-nums">88191083</a>
+                <button id="copy-phone-btn" type="button" class="rounded-full border border-gold/35 px-3 py-1 text-xs text-gold-light hover:border-crimson cursor-pointer">
+                  Хуулах
+                </button>
+              </div>
+            </div>
+            <a id="maps-link" href="https://maps.google.com/?q=47.8864,106.9057" target="_blank" rel="noopener noreferrer" class="btn-gold inline-flex items-center justify-center gap-2 rounded-full px-6 py-3.5 text-sm font-semibold w-full">
+              <span>Google Maps-ээр нээх</span>
+            </a>
+          </div>
+          <div class="lg:col-span-7 min-h-[300px] sm:min-h-[380px] bg-slate-950 border-t lg:border-t-0 lg:border-l border-gold/20 relative">
+            <div class="pointer-events-none absolute top-3 left-3 z-10 rounded-full bg-[#080C17]/85 border border-gold/30 px-3 py-1 text-[11px] text-gold-light tabular-nums">
+              47.8864, 106.9057 · 15:00
+            </div>
+            <iframe
+              id="maps-iframe"
+              title="Crocus Event Hall газрын зураг"
+              src="https://www.google.com/maps?q=47.8864,106.9057&z=15&output=embed"
+              class="w-full h-full min-h-[300px] sm:min-h-[380px] border-0 grayscale-[35%] invert-[88%] hue-rotate-180 contrast-[1.05]"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+            ></iframe>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 5. FOOTER ==================== -->
+    <footer class="border-t border-gold/20 py-12 px-5 text-center bg-black/45">
+      <div class="max-w-4xl mx-auto flex flex-col items-center space-y-3">
+        <p class="font-serif text-2xl text-gold-light">Crocus Event Hall — БАЯРЛАЛАА 2026</p>
+        <p class="text-[11px] text-slate-500">© 2026 Crocus Event Hall · Улаанбаатар</p>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Story Share Modal (9:16 / 1080x1920) -->
+  <div id="story-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md">
+    <div class="glass-card rounded-3xl w-full max-w-md p-5 sm:p-6 relative flex flex-col items-center gap-3.5 border border-gold/30 max-h-[94vh] overflow-y-auto">
+      <button id="story-close" type="button" aria-label="Хаах" class="absolute top-3.5 right-3.5 w-8 h-8 rounded-full bg-white/10 hover:bg-crimson/50 flex items-center justify-center text-slate-200 cursor-pointer">
+        ✕
+      </button>
+      <div class="text-center">
+        <p class="text-[10px] uppercase tracking-[0.24em] text-crimson font-semibold">ХҮНДЭТГЭН УРИГДСАН · 9:16 STORY</p>
+        <h3 class="font-serif text-2xl text-gold-light">Story хуваалцах</h3>
+      </div>
+
+      <!-- Guest Name Input for Calligraphic Story Rendering -->
+      <div class="w-full space-y-1.5">
+        <label for="story-guest-input" class="block text-[11px] uppercase tracking-[0.18em] text-gold-light/90">
+          Уригдсан зочны нэр
+        </label>
+        <input
+          id="story-guest-input"
+          type="text"
+          maxlength="42"
+          placeholder="Жишээ нь: Б. Тэмүүлэн"
+          class="w-full rounded-xl bg-black/55 border border-gold/35 focus:border-gold-light focus:outline-none px-4 py-2.5 text-sm text-white placeholder:text-slate-500"
+        />
+        <p class="text-[11px] text-slate-400">
+          Урьдчилан харах: <span id="story-guest-preview" class="font-script text-xl text-gold-light align-middle">Хүндэт зочин</span>
+        </p>
+      </div>
+
+      <div class="w-full max-w-[215px] aspect-[9/16] rounded-2xl overflow-hidden border border-gold/40 bg-[#080C17]">
+        <canvas id="story-canvas" width="1080" height="1920" class="w-full h-full block"></canvas>
+      </div>
+
+      <div class="grid grid-cols-2 gap-2.5 w-full">
+        <button id="fb-story-btn" type="button" class="btn-gold rounded-full py-3 px-3 text-xs font-semibold cursor-pointer">
+          Facebook Story
+        </button>
+        <button id="ig-story-btn" type="button" class="btn-crimson rounded-full py-3 px-3 text-xs font-semibold cursor-pointer">
+          Instagram Story
+        </button>
+      </div>
+
+      <button id="story-download" type="button" class="rounded-full border border-gold/35 bg-white/5 hover:border-gold w-full py-2.5 px-5 text-xs text-gold-light cursor-pointer">
+        PNG зураг татах (1080×1920)
+      </button>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="hidden fixed bottom-6 left-1/2 -translate-x-1/2 z-[60] glass-card rounded-full px-5 py-3 text-xs sm:text-sm text-gold-light border border-gold/40 text-center max-w-[92vw]"></div>
+
+  <script>
+    // Central event configuration.
+    // Note: External commercial MP3 files cannot be raw-embedded in a single HTML file;
+    // set audioUrl to a hosted, license-cleared MP3 URL if desired. When empty or blocked,
+    // the Web Audio API Feliz Navidad fallback unlocks automatically on user gesture.
+    const GALA_CONFIG = {
+      hostText: 'Crocus Event Hall хамт олноос урьж байна',
+      title: 'БАЯРЛАЛАА 2026',
+      subtitle: 'Шинэ жилийн баярын цэнгүүн',
+      audioUrl: '',
+      displayDate: '2026.12.30',
+      weekday: 'Лхагва',
+      startTime: '15:00',
+      targetIso: '2026-12-30T15:00:00+08:00',
+      venueName: 'Crocus Event Hall',
+      address: 'Хан-Уул дүүрэг, Чингисийн өргөн чөлөө, Crocus Event Hall, Улаанбаатар',
+      lat: 47.8864,
+      lng: 106.9057,
+      phone: '88191083',
+      schedule: [
+        { time: '15:00', title: 'Угталт ба Red Carpet', desc: 'Зочдыг угтан авах, улаан хивсний ёслол, баярын коктейль.' },
+        { time: '16:30', title: 'Нээлтийн ёслол', desc: 'Удирдлагын талархлын үг болон шинэ жилийн мэндчилгээ.' },
+        { time: '18:00', title: 'Баярын зоог ба шагнал гардуулах ёслол', desc: 'Гала оройн зоог, оны шилдгүүдийг тодруулах мөч.' },
+        { time: '19:30', title: 'Тусгай үзүүлбэр', desc: 'Амьд хөгжим, урлагийн тоглолт, гэнэтийн бэлэг.' },
+        { time: '20:30', title: 'Баярын төгсгөл ба дурсгалын зураг', desc: 'Шинэ оны ерөөл, хамт олны дурсгалын зураг.' },
+      ],
+      wishes: [
+        '2027 он танд эрүүл энх, шинэ оргил, аз жаргал авчрах болтугай!',
+        'Хамтдаа бүтээсэн үнэт дурсамж бүр ирэх онд улам гэрэлтэх болтугай.',
+        'Таны хичээл зүтгэл, нөхөрлөлд чин сэтгэлээсээ БАЯРЛАЛАА!',
+        'Шинэ оны босгон дээр инээмсэглэл, амжилт дүүрэн байг!',
+      ],
+    };
+
+    // Unified circular inline SVG emblem for Crocus Event Hall
+    function createCrocusEmblemSVG() {
+      return `
+        <svg class="w-full h-full" viewBox="0 0 240 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Crocus Event Hall">
+          <rect width="240" height="240" rx="120" fill="#0A0A0C" />
+          <circle cx="120" cy="120" r="106" stroke="#E11D48" stroke-width="5" fill="none" />
+          <circle cx="120" cy="120" r="96" stroke="#D4AF37" stroke-opacity="0.55" stroke-width="1.5" fill="none" />
+          <text x="120" y="122" text-anchor="middle" font-family="Montserrat, sans-serif" font-weight="700" font-size="31" letter-spacing="1.5" fill="#FFFFFF">
+            CR<tspan fill="#E11D48">O</tspan>CUS
+          </text>
+          <text x="120" y="146" text-anchor="middle" font-family="Montserrat, sans-serif" font-weight="300" font-size="11.5" letter-spacing="4.2" fill="#F3E5AB">
+            EVENT HALL
+          </text>
+        </svg>
+      `;
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const setText = (id, value) => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = value;
+      };
+
+      let toastTimer = null;
+      const showToast = (msg) => {
+        try {
+          const el = document.getElementById('toast');
+          if (!el) return;
+          el.textContent = msg;
+          el.classList.remove('hidden');
+          clearTimeout(toastTimer);
+          toastTimer = setTimeout(() => el.classList.add('hidden'), 4200);
+        } catch (_) {}
+      };
+
+      // Hydrate unified emblems across header, hero, and venue
+      try {
+        document.querySelectorAll('[data-crocus-emblem]').forEach((el) => {
+          el.innerHTML = createCrocusEmblemSVG();
+        });
+      } catch (_) {}
+
+      // Hydrate config text, phone link, coordinates, and maps (strictly 15:00 start time)
+      try {
+        setText('hero-weekday-lockup', GALA_CONFIG.weekday);
+        setText('hero-day-lockup', '30');
+        setText('hero-lockup-time', GALA_CONFIG.startTime);
+        setText('hero-month-lockup', '❄ 12-Р САР · 2026 ❄');
+        setText('hero-host', GALA_CONFIG.hostText);
+        setText('hero-title', GALA_CONFIG.title);
+        setText('hero-subtitle', GALA_CONFIG.subtitle);
+        setText('info-date', GALA_CONFIG.displayDate);
+        setText('info-weekday-sub', `${GALA_CONFIG.weekday} гараг`);
+        setText('info-time', `${GALA_CONFIG.startTime}–20:30`);
+        setText('info-venue', GALA_CONFIG.venueName);
+        setText('venue-address', GALA_CONFIG.address);
+        setText('venue-coords', `${GALA_CONFIG.lat.toFixed(4)}° N, ${GALA_CONFIG.lng.toFixed(4)}° E`);
+
+        const phoneLink = document.getElementById('venue-phone-link');
+        if (phoneLink) {
+          phoneLink.textContent = GALA_CONFIG.phone;
+          phoneLink.href = `tel:${GALA_CONFIG.phone}`;
+        }
+
+        const copyPhoneBtn = document.getElementById('copy-phone-btn');
+        copyPhoneBtn?.addEventListener('click', () => {
+          try {
+            const ta = document.createElement('textarea');
+            ta.value = GALA_CONFIG.phone;
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand('copy');
+            document.body.removeChild(ta);
+            showToast(`Утасны дугаар хуулагдлаа: ${GALA_CONFIG.phone}`);
+          } catch (_) {
+            showToast(`Утас: ${GALA_CONFIG.phone}`);
+          }
+        });
+
+        const coords = `${GALA_CONFIG.lat},${GALA_CONFIG.lng}`;
+        const mapsLink = document.getElementById('maps-link');
+        const mapsIframe = document.getElementById('maps-iframe');
+        if (mapsLink) mapsLink.href = `https://maps.google.com/?q=${coords}`;
+        if (mapsIframe) mapsIframe.src = `https://www.google.com/maps?q=${coords}&z=15&output=embed`;
+      } catch (_) {}
+
+      // Live 4-Unit Countdown Timer to 2026-12-30T15:00:00+08:00
+      try {
+        const targetMs = Date.parse(GALA_CONFIG.targetIso);
+        const pad2 = (n) => String(Math.max(0, n)).padStart(2, '0');
+        const updateCountdown = () => {
+          const diff = Number.isNaN(targetMs) ? 0 : Math.max(0, targetMs - Date.now());
+          const days = Math.floor(diff / 86400000);
+          const hours = Math.floor((diff % 86400000) / 3600000);
+          const minutes = Math.floor((diff % 3600000) / 60000);
+          const seconds = Math.floor((diff % 60000) / 1000);
+          setText('cd-days', pad2(days));
+          setText('cd-hours', pad2(hours));
+          setText('cd-minutes', pad2(minutes));
+          setText('cd-seconds', pad2(seconds));
+        };
+        updateCountdown();
+        setInterval(updateCountdown, 1000);
+      } catch (_) {}
+
+      // Build interactive program timeline (15:00 - 20:30)
+      try {
+        const list = document.getElementById('timeline-list');
+        if (list) {
+          list.innerHTML = GALA_CONFIG.schedule.map((item, idx) => {
+            const left = idx % 2 === 0;
+            return `
+              <div class="relative flex items-start sm:justify-between pl-12 sm:pl-0 ${left ? 'sm:flex-row' : 'sm:flex-row-reverse'}">
+                <div class="absolute left-3.5 sm:left-1/2 top-5 w-3.5 h-3.5 rounded-full bg-crimson border-2 border-gold-light sm:-translate-x-1/2"></div>
+                <button type="button" data-tl="${idx}" class="timeline-card w-full sm:w-[46%] glass-card rounded-2xl p-5 text-left cursor-pointer ${idx === 0 ? 'is-active' : ''}">
+                  <span class="inline-block text-xs font-semibold tracking-wider text-gold-light bg-crimson/20 px-2.5 py-1 rounded-md border border-crimson/40 mb-2 tabular-nums">${item.time}</span>
+                  <h3 class="font-serif text-2xl font-semibold text-gold-light">${item.title}</h3>
+                  <p class="text-xs sm:text-sm text-slate-300 mt-1.5 font-light leading-relaxed">${item.desc}</p>
+                </button>
+              </div>
+            `;
+          }).join('');
+          list.querySelectorAll('[data-tl]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              list.querySelectorAll('[data-tl]').forEach((b) => b.classList.remove('is-active'));
+              btn.classList.add('is-active');
+            });
+          });
+        }
+      } catch (_) {}
+
+      // Sticky header, parallax & IntersectionObserver reveals
+      try {
+        const header = document.getElementById('sticky-header');
+        const snowPattern = document.getElementById('snowflake-pattern');
+        const onScroll = () => {
+          const y = window.scrollY || 0;
+          if (header) header.classList.toggle('visible', y > 340);
+          if (snowPattern) {
+            const offset = Math.min(80, Math.max(-80, y * -0.07));
+            snowPattern.style.setProperty('--snow-parallax', `${offset.toFixed(1)}px`);
+          }
+        };
+        window.addEventListener('scroll', onScroll, { passive: true });
+        onScroll();
+
+        const reveals = document.querySelectorAll('.reveal');
+        if ('IntersectionObserver' in window) {
+          const io = new IntersectionObserver((entries) => {
+            entries.forEach((e) => {
+              if (e.isIntersecting) {
+                e.target.classList.add('visible');
+                io.unobserve(e.target);
+              }
+            });
+          }, { threshold: 0.1 });
+          reveals.forEach((el) => io.observe(el));
+        } else {
+          reveals.forEach((el) => el.classList.add('visible'));
+        }
+      } catch (_) {}
+
+      // 3-mode festive particle canvas (Mixed / Snow / Gold Dust) + burst sparks
+      const sparks = [];
+      const MODES = [
+        { key: 'mixed', icon: '❄✦', label: 'Цас + Алтан тоос' },
+        { key: 'snow', icon: '❄', label: 'Цас' },
+        { key: 'gold', icon: '✦', label: 'Алтан тоос' },
+      ];
+      let modeIdx = 0;
+
+      try {
+        const canvas = document.getElementById('festive-canvas');
+        const ctx = canvas ? canvas.getContext('2d') : null;
+        let snow = [];
+        let dust = [];
+        let rafId = null;
+
+        const resize = () => {
+          if (!canvas || !ctx) return;
+          const dpr = Math.min(window.devicePixelRatio || 1, 2);
+          canvas.width = Math.floor(window.innerWidth * dpr);
+          canvas.height = Math.floor(window.innerHeight * dpr);
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+          snow = Array.from({ length: Math.min(55, Math.floor(window.innerWidth / 24)) }, () => ({
+            x: Math.random() * window.innerWidth,
+            y: Math.random() * window.innerHeight,
+            r: Math.random() * 2.4 + 1,
+            vx: (Math.random() - 0.5) * 0.45,
+            vy: Math.random() * 0.65 + 0.35,
+            a: Math.random() * 0.5 + 0.2,
+          }));
+          dust = Array.from({ length: Math.min(55, Math.floor((window.innerWidth * window.innerHeight) / 23000)) }, (_, i) => ({
+            x: Math.random() * window.innerWidth,
+            y: Math.random() * window.innerHeight,
+            r: Math.random() * 2.1 + 0.7,
+            vx: (Math.random() - 0.5) * 0.3,
+            vy: Math.random() * 0.3 + 0.08,
+            a: Math.random() * 0.55 + 0.18,
+            red: i % 5 === 0,
+          }));
+        };
+
+        const render = () => {
+          if (!ctx) return;
+          const w = window.innerWidth;
+          const h = window.innerHeight;
+          ctx.clearRect(0, 0, w, h);
+          const mode = MODES[modeIdx].key;
+
+          if (mode === 'snow' || mode === 'mixed') {
+            for (const p of snow) {
+              p.x += p.vx;
+              p.y += p.vy;
+              if (p.y > h) { p.y = -6; p.x = Math.random() * w; }
+              if (p.x < -6) p.x = w + 6;
+              if (p.x > w + 6) p.x = -6;
+              ctx.beginPath();
+              ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+              ctx.fillStyle = `rgba(248,250,252,${p.a})`;
+              ctx.fill();
+            }
+          }
+          if (mode === 'gold' || mode === 'mixed') {
+            for (const p of dust) {
+              p.x += p.vx;
+              p.y += p.vy;
+              if (p.y > h) { p.y = -6; p.x = Math.random() * w; }
+              if (p.x < -6) p.x = w + 6;
+              if (p.x > w + 6) p.x = -6;
+              ctx.beginPath();
+              ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+              ctx.fillStyle = p.red ? `rgba(225,29,72,${p.a})` : `rgba(243,229,171,${p.a})`;
+              ctx.fill();
+            }
+          }
+
+          for (let i = sparks.length - 1; i >= 0; i -= 1) {
+            const s = sparks[i];
+            s.x += s.vx;
+            s.y += s.vy;
+            s.vy += 0.04;
+            s.life -= 0.018;
+            if (s.life <= 0) { sparks.splice(i, 1); continue; }
+            ctx.beginPath();
+            ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+            ctx.fillStyle = s.gold ? `rgba(243,229,171,${s.life})` : `rgba(225,29,72,${s.life})`;
+            ctx.fill();
+          }
+
+          rafId = requestAnimationFrame(render);
+        };
+
+        resize();
+        window.addEventListener('resize', resize, { passive: true });
+        render();
+
+        document.addEventListener('visibilitychange', () => {
+          if (document.hidden && rafId) {
+            cancelAnimationFrame(rafId);
+            rafId = null;
+          } else if (!document.hidden && !rafId) {
+            render();
+          }
+        });
+
+        const modeBtn = document.getElementById('mode-toggle');
+        const modeIcon = document.getElementById('mode-icon');
+        const modeLabel = document.getElementById('mode-label');
+        modeBtn?.addEventListener('click', () => {
+          modeIdx = (modeIdx + 1) % MODES.length;
+          const m = MODES[modeIdx];
+          if (modeIcon) modeIcon.textContent = m.icon;
+          if (modeLabel) modeLabel.textContent = m.label;
+          showToast(`Дэвсгэрийн горим: ${m.label}`);
+        });
+      } catch (_) {}
+
+      // Gratitude Sparks counter & golden burst
+      try {
+        const sparkBtn = document.getElementById('spark-btn');
+        const sparkTotal = document.getElementById('spark-total');
+        const wishBanner = document.getElementById('wish-banner');
+        const wishText = document.getElementById('wish-text');
+        let count = 0;
+
+        sparkBtn?.addEventListener('click', (e) => {
+          count += 1;
+          if (sparkTotal) sparkTotal.textContent = String(count);
+
+          const rect = sparkBtn.getBoundingClientRect();
+          const cx = e.clientX || rect.left + rect.width / 2;
+          const cy = e.clientY || rect.top + rect.height / 2;
+          for (let i = 0; i < 24; i += 1) {
+            const angle = (Math.PI * 2 * i) / 24 + (Math.random() - 0.5) * 0.25;
+            const speed = Math.random() * 4.2 + 1.8;
+            sparks.push({
+              x: cx,
+              y: cy,
+              vx: Math.cos(angle) * speed,
+              vy: Math.sin(angle) * speed - 1.2,
+              r: Math.random() * 2.6 + 1.2,
+              life: 1,
+              gold: i % 2 === 0,
+            });
+          }
+
+          if (wishBanner && wishText && GALA_CONFIG.wishes.length) {
+            wishText.textContent = GALA_CONFIG.wishes[(count - 1) % GALA_CONFIG.wishes.length];
+            wishBanner.classList.remove('hidden');
+          }
+        });
+      } catch (_) {}
+
+      // Audio system: HTML5 <audio loop preload="auto"> + Web Audio API Feliz Navidad fallback
+      try {
+        const audioBtn = document.getElementById('audio-toggle');
+        const audioIcon = document.getElementById('audio-icon');
+        const audioLabel = document.getElementById('audio-label');
+        const iconMuted = `<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5z"/><path stroke-linecap="round" stroke-linejoin="round" d="M23 9l-6 6M17 9l6 6"/></svg>`;
+        const iconEq = `<span class="eq-bars" aria-hidden="true"><span class="eq-bar"></span><span class="eq-bar"></span><span class="eq-bar"></span></span>`;
+        if (audioIcon) audioIcon.innerHTML = iconMuted;
+
+        // Feliz Navidad melody motif (in Hz) for Web Audio API fallback
+        const FELIZ_NAVIDAD_NOTES = [
+          { f: 392.00, d: 0.44 }, { f: 523.25, d: 0.44 }, { f: 523.25, d: 0.34 }, { f: 523.25, d: 0.34 }, { f: 659.25, d: 0.68 },
+          { f: 587.33, d: 0.44 }, { f: 523.25, d: 0.44 }, { f: 440.00, d: 0.78 },
+          { f: 440.00, d: 0.44 }, { f: 659.25, d: 0.44 }, { f: 659.25, d: 0.34 }, { f: 659.25, d: 0.34 }, { f: 587.33, d: 0.68 },
+          { f: 523.25, d: 0.44 }, { f: 493.88, d: 0.44 }, { f: 392.00, d: 0.78 },
+          { f: 392.00, d: 0.44 }, { f: 587.33, d: 0.44 }, { f: 587.33, d: 0.34 }, { f: 587.33, d: 0.34 }, { f: 698.46, d: 0.68 },
+          { f: 659.25, d: 0.44 }, { f: 587.33, d: 0.44 }, { f: 523.25, d: 0.78 },
+          { f: 659.25, d: 0.38 }, { f: 659.25, d: 0.38 }, { f: 587.33, d: 0.38 }, { f: 523.25, d: 0.38 },
+          { f: 783.99, d: 0.56 }, { f: 783.99, d: 0.88 },
+        ];
+
+        const htmlAudio = document.createElement('audio');
+        htmlAudio.loop = true;
+        htmlAudio.preload = 'auto';
+        if (GALA_CONFIG.audioUrl) {
+          htmlAudio.src = GALA_CONFIG.audioUrl;
+        }
+
+        let ctx = null;
+        let playing = false;
+        let mutedByUser = false;
+        let pausedByHidden = false;
+        let timer = null;
+        let step = 0;
+
+        const syncUI = (isOn) => {
+          if (audioIcon) {
+            audioIcon.innerHTML = isOn ? iconEq : iconMuted;
+            audioIcon.classList.toggle('text-gold-light', isOn);
+            audioIcon.classList.toggle('text-crimson', !isOn);
+          }
+          if (audioLabel) audioLabel.textContent = isOn ? 'Дуу унтраах' : 'Баярын ая';
+        };
+
+        const chime = (freq, dur) => {
+          if (!ctx) return;
+          const now = ctx.currentTime;
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(freq, now);
+          gain.gain.setValueAtTime(0.0001, now);
+          gain.gain.exponentialRampToValueAtTime(0.045, now + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + dur + 0.35);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now);
+          osc.stop(now + dur + 0.4);
+        };
+
+        const nextNote = () => {
+          if (!playing || (htmlAudio.src && !htmlAudio.error)) return;
+          const n = FELIZ_NAVIDAD_NOTES[step % FELIZ_NAVIDAD_NOTES.length];
+          chime(n.f, n.d);
+          step += 1;
+          timer = setTimeout(nextNote, n.d * 1000);
+        };
+
+        const startAudio = async () => {
+          if (mutedByUser) return false;
+          if (htmlAudio.src) {
+            try {
+              await htmlAudio.play();
+              playing = true;
+              syncUI(true);
+              return true;
+            } catch (_) {}
+          }
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (!AudioCtx) return false;
+          if (!ctx) ctx = new AudioCtx();
+          if (ctx.state === 'suspended') await ctx.resume();
+          if (ctx.state !== 'running') return false;
+          if (!playing) {
+            playing = true;
+            step = 0;
+            syncUI(true);
+            nextNote();
+          }
+          return true;
+        };
+
+        const pauseAudio = (byUser = true) => {
+          if (byUser) mutedByUser = true;
+          playing = false;
+          clearTimeout(timer);
+          try { htmlAudio.pause(); } catch (_) {}
+          syncUI(false);
+        };
+
+        startAudio().catch(() => {});
+
+        const gestureEvents = ['pointerdown', 'touchstart', 'keydown', 'scroll'];
+        let gestureUnlocked = false;
+        const unlockOnGesture = async () => {
+          if (gestureUnlocked || mutedByUser || playing) return;
+          const ok = await startAudio().catch(() => false);
+          if (ok) {
+            gestureUnlocked = true;
+            gestureEvents.forEach((ev) => window.removeEventListener(ev, unlockOnGesture));
+          }
+        };
+        gestureEvents.forEach((ev) => window.addEventListener(ev, unlockOnGesture, { passive: true }));
+
+        document.addEventListener('visibilitychange', () => {
+          if (document.hidden) {
+            if (playing) {
+              pausedByHidden = true;
+              pauseAudio(false);
+            }
+          } else if (pausedByHidden && !mutedByUser) {
+            pausedByHidden = false;
+            startAudio().catch(() => {});
+          }
+        });
+
+        audioBtn?.addEventListener('click', async () => {
+          if (playing) {
+            pausedByHidden = false;
+            pauseAudio(true);
+          } else {
+            mutedByUser = false;
+            pausedByHidden = false;
+            const ok = await startAudio().catch(() => false);
+            if (!ok) showToast('Хөгжим эхлүүлэхэд алдаа гарлаа.');
+          }
+        });
+      } catch (_) {}
+
+      // Story Modal (1080x1920 / 9:16) with Calligraphic Guest Name & NO phone number
+      try {
+        const modal = document.getElementById('story-modal');
+        const closeBtn = document.getElementById('story-close');
+        const downloadBtn = document.getElementById('story-download');
+        const fbBtn = document.getElementById('fb-story-btn');
+        const igBtn = document.getElementById('ig-story-btn');
+        const guestInput = document.getElementById('story-guest-input');
+        const guestPreview = document.getElementById('story-guest-preview');
+        const sCanvas = document.getElementById('story-canvas');
+        const sCtx = sCanvas ? sCanvas.getContext('2d') : null;
+
+        const getGuestName = () => {
+          const raw = guestInput ? guestInput.value.trim() : '';
+          return raw || 'Хүндэт зочин';
+        };
+
+        const syncGuestPreview = () => {
+          if (guestPreview) guestPreview.textContent = getGuestName();
+        };
+
+        const drawStory = () => {
+          if (!sCtx) return;
+          const guestName = getGuestName();
+          const W = 1080, H = 1920, cx = W / 2;
+          const grad = sCtx.createLinearGradient(0, 0, 0, H);
+          grad.addColorStop(0, '#080C17');
+          grad.addColorStop(0.55, '#19080E');
+          grad.addColorStop(1, '#080C17');
+          sCtx.fillStyle = grad;
+          sCtx.fillRect(0, 0, W, H);
+
+          // Outer & inner champagne-gold filigree frame
+          sCtx.strokeStyle = 'rgba(212,175,55,0.52)';
+          sCtx.lineWidth = 3;
+          sCtx.strokeRect(58, 58, W - 116, H - 116);
+
+          // Circular emblem
+          const cy = 415, r = 155;
+          sCtx.beginPath();
+          sCtx.arc(cx, cy, r, 0, Math.PI * 2);
+          sCtx.fillStyle = '#0A0A0C';
+          sCtx.fill();
+          sCtx.lineWidth = 7;
+          sCtx.strokeStyle = '#E11D48';
+          sCtx.stroke();
+
+          sCtx.textBaseline = 'middle';
+          sCtx.font = '700 52px Montserrat, sans-serif';
+          const p1 = 'CR', p2 = 'O', p3 = 'CUS';
+          const w1 = sCtx.measureText(p1).width;
+          const w2 = sCtx.measureText(p2).width;
+          const w3 = sCtx.measureText(p3).width;
+          const startX = cx - (w1 + w2 + w3) / 2;
+          sCtx.textAlign = 'left';
+          sCtx.fillStyle = '#FFFFFF'; sCtx.fillText(p1, startX, cy - 10);
+          sCtx.fillStyle = '#E11D48'; sCtx.fillText(p2, startX + w1, cy - 10);
+          sCtx.fillStyle = '#FFFFFF'; sCtx.fillText(p3, startX + w1 + w2, cy - 10);
+
+          sCtx.textAlign = 'center';
+          sCtx.fillStyle = '#F3E5AB';
+          sCtx.font = '300 21px Montserrat, sans-serif';
+          sCtx.fillText('E V E N T   H A L L', cx, cy + 38);
+
+          // Prominent "ХҮНДЭТГЭН УРИГДСАН" badge
+          sCtx.fillStyle = 'rgba(225, 29, 72, 0.24)';
+          sCtx.strokeStyle = '#E11D48';
+          sCtx.lineWidth = 3;
+          sCtx.beginPath();
+          sCtx.roundRect(cx - 295, 635, 590, 72, 36);
+          sCtx.fill();
+          sCtx.stroke();
+
+          sCtx.fillStyle = '#F3E5AB';
+          sCtx.font = '700 27px Montserrat, sans-serif';
+          sCtx.fillText('ХҮНДЭТГЭН УРИГДСАН', cx, 672);
+
+          // Calligraphic guest name
+          const scriptGrad = sCtx.createLinearGradient(0, 760, 0, 900);
+          scriptGrad.addColorStop(0, '#FFFFFF');
+          scriptGrad.addColorStop(0.55, '#F3E5AB');
+          scriptGrad.addColorStop(1, '#D4AF37');
+          sCtx.fillStyle = scriptGrad;
+          sCtx.font = 'italic 92px "Marck Script", "Great Vibes", "Cormorant Garamond", cursive';
+          sCtx.fillText(guestName, cx, 835, 920);
+
+          // Gold hairline rule under calligraphic name
+          sCtx.strokeStyle = 'rgba(243, 229, 171, 0.45)';
+          sCtx.lineWidth = 2;
+          sCtx.beginPath();
+          sCtx.moveTo(cx - 210, 905);
+          sCtx.lineTo(cx + 210, 905);
+          sCtx.stroke();
+
+          // Gala title & subtitle
+          const goldGrad = sCtx.createLinearGradient(0, 960, 0, 1180);
+          goldGrad.addColorStop(0, '#FFFFFF');
+          goldGrad.addColorStop(0.5, '#F3E5AB');
+          goldGrad.addColorStop(1, '#D4AF37');
+          sCtx.fillStyle = goldGrad;
+          sCtx.font = '700 90px "Cormorant Garamond", Georgia, serif';
+          sCtx.fillText(GALA_CONFIG.title, cx, 1030);
+
+          sCtx.fillStyle = '#E2E8F0';
+          sCtx.font = 'italic 42px "Cormorant Garamond", Georgia, serif';
+          sCtx.fillText(GALA_CONFIG.subtitle, cx, 1145);
+
+          // Date, 15:00 start time, and venue (NO phone number)
+          sCtx.fillStyle = '#F3E5AB';
+          sCtx.font = '600 44px Montserrat, sans-serif';
+          sCtx.fillText(`${GALA_CONFIG.displayDate} · ${GALA_CONFIG.startTime}`, cx, 1345);
+
+          sCtx.fillStyle = '#FFFFFF';
+          sCtx.font = '500 38px Montserrat, sans-serif';
+          sCtx.fillText(GALA_CONFIG.venueName, cx, 1435);
+
+          sCtx.fillStyle = '#D4AF37';
+          sCtx.font = 'italic 34px "Cormorant Garamond", Georgia, serif';
+          sCtx.fillText('Таныг хүрэлцэн ирэхийг урьж байна', cx, 1585);
+        };
+
+        const downloadStoryPng = () => {
+          if (!sCanvas) return;
+          const a = document.createElement('a');
+          a.download = 'crocus-bayarlalaa-2026-story.png';
+          a.href = sCanvas.toDataURL('image/png');
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+        };
+
+        const copyStoryCaption = () => {
+          const guestName = getGuestName();
+          const text = `ХҮНДЭТГЭН УРИГДСАН: ${guestName} — ${GALA_CONFIG.title} · ${GALA_CONFIG.venueName} (${GALA_CONFIG.displayDate} · ${GALA_CONFIG.startTime})`;
+          try {
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand('copy');
+            document.body.removeChild(ta);
+          } catch (_) {}
+        };
+
+        const shareToPlatformStory = async (platform) => {
+          if (!sCanvas) return;
+          drawStory();
+          copyStoryCaption();
+          downloadStoryPng();
+
+          try {
+            const blob = await new Promise((resolve) => sCanvas.toBlob(resolve, 'image/png'));
+            const file = blob ? new File([blob], 'crocus-bayarlalaa-2026-story.png', { type: 'image/png' }) : null;
+            if (navigator.share && file && navigator.canShare && navigator.canShare({ files: [file] })) {
+              await navigator.share({
+                title: `${GALA_CONFIG.title} — ${GALA_CONFIG.venueName}`,
+                text: `ХҮНДЭТГЭН УРИГДСАН: ${getGuestName()} · ${GALA_CONFIG.subtitle} (${GALA_CONFIG.displayDate} · ${GALA_CONFIG.startTime})`,
+                files: [file],
+              });
+              showToast(`${platform} Story зураг хуваалцагдлаа.`);
+              return;
+            }
+          } catch (_) {}
+
+          const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent || '');
+          const deepLink = platform === 'Facebook'
+            ? (isMobile ? 'fb://story_camera' : 'https://www.facebook.com/')
+            : (isMobile ? 'instagram://story-camera' : 'https://www.instagram.com/');
+
+          try {
+            window.open(deepLink, '_blank', 'noopener,noreferrer');
+          } catch (_) {}
+
+          showToast(`Story PNG татагдлаа. ${platform} Story нээгдэхгүй бол Gallery-ээсээ шууд оруулаарай.`);
+        };
+
+        guestInput?.addEventListener('input', () => {
+          syncGuestPreview();
+          drawStory();
+        });
+
+        document.querySelectorAll('[data-open-story]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            syncGuestPreview();
+            drawStory();
+            modal?.classList.remove('hidden');
+          });
+        });
+        closeBtn?.addEventListener('click', () => modal?.classList.add('hidden'));
+        modal?.addEventListener('click', (e) => {
+          if (e.target === modal) modal.classList.add('hidden');
+        });
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape' && modal && !modal.classList.contains('hidden')) {
+            modal.classList.add('hidden');
+          }
+        });
+        downloadBtn?.addEventListener('click', () => {
+          drawStory();
+          downloadStoryPng();
+          showToast('1080×1920 Story PNG татагдлаа.');
+        });
+        fbBtn?.addEventListener('click', () => shareToPlatformStory('Facebook'));
+        igBtn?.addEventListener('click', () => shareToPlatformStory('Instagram'));
+      } catch (_) {}
+    });
+  </script>
+</body>
+</html>
+```
